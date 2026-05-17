@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email & Password Validator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="title">
+        <header class="header">
+          <h1 id="title">Sign in</h1>
+          <p class="subtitle">Enter a valid email and a strong password.</p>
+        </header>
+
+        <form id="authForm" class="form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+              required
+              aria-describedby="emailHelp emailError"
+            />
+            <div id="emailHelp" class="help">Example: <span class="mono">name@example.com</span></div>
+            <div id="emailError" class="error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="passwordRow">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                required
+                minlength="8"
+                aria-describedby="passwordRules passwordError"
+              />
+              <button id="togglePassword" class="ghostBtn" type="button" aria-pressed="false">
+                Show
+              </button>
+            </div>
+            <ul id="passwordRules" class="rules" aria-label="Password rules">
+              <li data-rule="len">At least 8 characters</li>
+              <li data-rule="lower">One lowercase letter</li>
+              <li data-rule="upper">One uppercase letter</li>
+              <li data-rule="num">One number</li>
+              <li data-rule="special">One special character</li>
+            </ul>
+            <div id="passwordError" class="error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <button id="submitBtn" class="primaryBtn" type="submit" disabled>Continue</button>
+
+          <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
